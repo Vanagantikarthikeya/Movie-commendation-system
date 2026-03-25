@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row min-vh-75 align-items-center justify-content-center py-5 mt-2 mb-5">
+    <div class="col-lg-8 text-center bg-white shadow-sm p-5 border-0 rounded-4">
+        
+        <!-- Premium Tag -->
+        <div class="mb-4 mt-2">
+            <div class="d-inline-flex align-items-center bg-light rounded-pill px-3 py-2 mb-4 shadow-sm border">
+                <span class="badge bg-primary fs-6 rounded-pill me-2"><i class="bi bi-stars"></i> New</span>
+                <span class="text-muted small fw-bold">AI-Powered Recommendations live now!</span>
+            </div>
+            
+            <h1 class="display-4 fw-bold mb-4 text-dark" style="letter-spacing: -1px; line-height: 1.2;">
+                Discover movies <br><span class="text-primary">tailored perfectly for you.</span>
+            </h1>
+            
+            <p class="lead text-secondary px-md-5 mb-5" style="line-height: 1.6;">
+                Unleash the full power of our machine-learning recommendation engine to find your next favorite film. Get personalized AI insights, match your social footprint, and explore beyond your usual taste.
+            </p>
+        </div>
+
+        <!-- Call to Actions -->
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('movies') }}" class="btn btn-primary btn-lg px-5 py-3 fw-bold shadow">
+                    <i class="bi bi-film me-2"></i> Browse Directory
+                </a>
+                <a href="{{ url_for('recommend') }}" class="btn btn-outline-dark border-2 btn-lg px-5 py-3 fw-bold text-dark shadow-sm">
+                    <i class="bi bi-magic text-warning me-2"></i> View Recommendations
+                </a>
+            {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-5 py-3 fw-bold shadow">
+                    Get Started Free <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+                <a href="{{ url_for('login') }}" class="btn btn-light border-2 btn-lg px-5 py-3 fw-bold shadow-sm">
+                    Sign In Securely
+                </a>
+            {% endif %}
+        </div>
+        
+        <!-- UI Details -->
+        <div class="row mt-5 pt-5 g-4 text-start justify-content-center">
+            <div class="col-md-4">
+                <div class="d-flex flex-column align-items-center text-center">
+                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center mb-3 shadow-sm" style="width: 60px; height: 60px;">
+                        <i class="bi bi-cpu-fill fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold fs-6">SVD Smart Engine</h5>
+                    <p class="text-muted small">Collaborative filtering predicts exactly what you'll love matching underlying matrices dynamically.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex flex-column align-items-center text-center">
+                    <div class="bg-info bg-opacity-10 text-info rounded-circle d-flex align-items-center justify-content-center mb-3 shadow-sm" style="width: 60px; height: 60px;">
+                        <i class="bi bi-compass-fill fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold fs-6">Gemini Deep API</h5>
+                    <p class="text-muted small">Avoid algorithmic filter bubbles. Read human-like insights directly answering exactly why a movie was recommended.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex flex-column align-items-center text-center">
+                    <div class="bg-warning bg-opacity-10 text-warning rounded-circle d-flex align-items-center justify-content-center mb-3 shadow-sm" style="width: 60px; height: 60px;">
+                        <i class="bi bi-lightning-charge-fill fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold fs-6">Instant Actions</h5>
+                    <p class="text-muted small">Can't decide? Instantly roll the dice for high-tier watch suggestions and dump them right to your Watchlist.</p>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+{% endblock %}

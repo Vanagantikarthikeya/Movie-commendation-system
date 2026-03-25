@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold m-0">Search Results</h2>
+    {% if query %}
+    <span class="text-muted">Showing results for: <span class="fw-bold fst-italic text-dark">"{{ query }}"</span></span>
+    {% endif %}
+</div>
+
+{% if reason and movies %}
+<div class="alert alert-success shadow-sm mb-4" role="alert">
+    <i class="bi bi-search"></i> <strong>{{ reason }}</strong>
+</div>
+{% elif reason and not movies %}
+<div class="alert alert-warning shadow-sm mb-4" role="alert">
+    <i class="bi bi-exclamation-triangle"></i> <strong>{{ reason }}</strong>
+</div>
+{% endif %}
+
+{% if movies %}
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for movie in movies %}
+        <div class="col">
+            <div class="card h-100 shadow-sm border-0 border-start border-primary border-4">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold mb-2">{{ movie.title }}</h5>
+                    <span class="badge bg-primary text-light mb-4">{{ movie.genre }}</span>
+                    
+                    <div class="mt-auto pt-3 border-top">
+                        <p class="card-text text-muted mb-0 small" style="line-height: 1.3;">
+                            <i class="bi bi-stars text-warning"></i> Found via Natural Language Query
+                        </p>
+                        {% if movie.id in user_watchlist_ids %}
+                        <button type="button" class="btn btn-success btn-sm w-100 fw-semibold shadow-sm mt-3" disabled>✅ Saved</button>
+                        {% else %}
+                        <form method="POST" action="{{ url_for('add_to_watchlist') }}" class="mt-3">
+                            <input type="hidden" name="movie_id" value="{{ movie.id }}">
+                            <input type="hidden" name="next" value="{{ request.path }}">
+                            <button type="submit" class="btn btn-outline-warning btn-sm w-100 fw-semibold text-dark border-warning shadow-sm">⭐ Add to Watchlist</button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center mt-5">
+        <a href="{{ url_for('movies') }}" class="btn btn-outline-primary fw-semibold mt-2">Browse all movies</a>
+    </div>
+{% endif %}
+{% endblock %}

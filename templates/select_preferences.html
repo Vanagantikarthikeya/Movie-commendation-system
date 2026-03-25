@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0 mt-5">
+            <div class="card-body p-5">
+                <h2 class="text-center mb-3 fw-bold">Select Your Favorite Genres</h2>
+                <p class="text-center text-muted mb-4">Please select <strong>at least 3</strong> genres to get tailored recommendations.</p>
+                
+                {% if error %}
+                <div class="alert alert-danger" role="alert">
+                    {{ error }}
+                </div>
+                {% endif %}
+                
+                <form method="POST">
+                    <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+                        {% for genre in genres %}
+                        <div>
+                            <input type="checkbox" class="btn-check" id="genre_{{ loop.index }}" name="genres" value="{{ genre }}">
+                            <label class="btn btn-outline-primary rounded-pill px-4 py-2 fw-semibold shadow-sm" for="genre_{{ loop.index }}">{{ genre }}</label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="d-grid gap-2 col-8 mx-auto">
+                        <button type="submit" class="btn btn-primary btn-lg shadow-sm">Save Preferences</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

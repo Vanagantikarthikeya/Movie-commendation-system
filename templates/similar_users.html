@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 mt-4">
+    <h1 class="display-6 fw-bold m-0"><i class="bi bi-people-fill text-primary me-2"></i>Users Like You Also Liked</h1>
+</div>
+
+{% if movies %}
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for movie in movies %}
+        <div class="col">
+            <div class="card h-100 shadow-sm border-0 border-start border-primary border-4">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold mb-2">{{ movie.title }}</h5>
+                    <span class="badge bg-secondary text-light mb-4">{{ movie.genre }}</span>
+                    
+                    <div class="mt-auto pt-3 border-top">
+                        <p class="card-text text-primary fw-bold mb-3 mt-1 small" style="line-height: 1.3;">
+                            👥 Popular among similar users
+                        </p>
+                        {% if movie.id in user_watchlist_ids %}
+                        <button type="button" class="btn btn-success btn-sm w-100 fw-semibold shadow-sm" disabled>✅ Saved</button>
+                        {% else %}
+                        <form method="POST" action="{{ url_for('add_to_watchlist') }}">
+                            <input type="hidden" name="movie_id" value="{{ movie.id }}">
+                            <input type="hidden" name="next" value="{{ request.path }}">
+                            <button type="submit" class="btn btn-outline-primary btn-sm w-100 fw-semibold text-dark shadow-sm">⭐ Add to Watchlist</button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-warning shadow-sm" role="alert">
+        <h4 class="alert-heading fw-bold">Not enough data!</h4>
+        <p>You need to rate more movies to help us find users with similar taste to yours.</p>
+    </div>
+{% endif %}
+{% endblock %}

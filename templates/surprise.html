@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-5 mb-5">
+    <div class="col-md-6 col-lg-5 text-center">
+        <h1 class="display-5 fw-bold mb-3">Your Quick Pick 🎬</h1>
+        <p class="lead text-muted mb-4">We picked this just for you!</p>
+
+        {% if movie %}
+        <div class="card shadow-lg border-0 border-top border-danger border-5" style="border-radius: 1rem; overflow: hidden;">
+            <div class="card-body p-5 bg-white">
+                <h2 class="card-title fw-bold mb-3">{{ movie.title }}</h2>
+                <span class="badge bg-danger fs-6 px-4 py-2 mb-4 rounded-pill shadow-sm">{{ movie.genre }}</span>
+                
+                <p class="text-muted small mt-2 mb-0 fw-semibold" style="line-height: 1.4;">
+                    <i class="bi bi-magic text-warning me-1"></i> Randomly picked from top-rated unseen movies
+                </p>
+                
+                {% if movie.id in user_watchlist_ids %}
+                <button type="button" class="btn btn-success btn-lg w-100 fw-bold shadow-sm mt-4" disabled>✅ Saved</button>
+                {% else %}
+                <form method="POST" action="{{ url_for('add_to_watchlist') }}" class="mt-4">
+                    <input type="hidden" name="movie_id" value="{{ movie.id }}">
+                    <input type="hidden" name="next" value="{{ request.path }}">
+                    <button type="submit" class="btn btn-outline-danger btn-lg w-100 fw-bold text-danger border-danger shadow-sm">⭐ Add to Watchlist</button>
+                </form>
+                {% endif %}
+            </div>
+            <div class="card-footer bg-light border-0 py-3" style="border-bottom-left-radius: 1rem; border-bottom-right-radius: 1rem;">
+                <a href="{{ url_for('surprise') }}" class="btn btn-primary px-4 fw-semibold rounded-pill shadow-sm">🎲 Try Another</a>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-warning shadow-sm" role="alert">
+            <h4 class="alert-heading fw-bold">No movies available!</h4>
+            <p>Our database seems to be completely empty at the moment.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 mt-2">
+    <h2 class="fw-bold m-0 text-dark">
+        <i class="bi bi-collection-play-fill text-primary me-2 shadow-sm rounded p-1 bg-white"></i> Movies Directory
+    </h2>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for movie in movies %}
+    <div class="col">
+        <div class="card h-100 shadow-sm border-0 border-top border-primary border-4" style="border-radius: 0.75rem;">
+            <div class="card-body d-flex flex-column p-4">
+                <h5 class="card-title fw-bold mb-2">{{ movie.title }}</h5>
+                <div>
+                    <span class="badge bg-primary text-light px-3 py-2 rounded-pill shadow-sm mb-4">{{ movie.genre }}</span>
+                </div>
+                
+                <div class="mt-auto">
+                    <!-- Internal Rating Layout Wrapper -->
+                    <form method="POST" class="d-flex align-items-center gap-2 mb-3">
+                        <input type="hidden" name="movie_id" value="{{ movie.id }}">
+                        <select name="rating" class="form-select border-2 shadow-none flex-shrink-0" required style="width: auto;">
+                            <option value="" disabled selected>Rate</option>
+                            <option value="1" {% if user_ratings.get(movie.id) == 1 %}selected{% endif %}>1 ⭐</option>
+                            <option value="2" {% if user_ratings.get(movie.id) == 2 %}selected{% endif %}>2 ⭐</option>
+                            <option value="3" {% if user_ratings.get(movie.id) == 3 %}selected{% endif %}>3 ⭐</option>
+                            <option value="4" {% if user_ratings.get(movie.id) == 4 %}selected{% endif %}>4 ⭐</option>
+                            <option value="5" {% if user_ratings.get(movie.id) == 5 %}selected{% endif %}>5 ⭐</option>
+                        </select>
+                        <button type="submit" class="btn w-100 {% if not user_ratings.get(movie.id) %}btn-outline-primary{% else %}btn-primary{% endif %} fw-bold shadow-sm">
+                            {% if user_ratings.get(movie.id) %}Update{% else %}Submit{% endif %}
+                        </button>
+                    </form>
+
+                    <!-- Watchlist Wrapper fixed boundary logic -->
+                    {% if movie.id in user_watchlist_ids %}
+                    <button type="button" class="btn btn-success w-100 fw-bold shadow-sm" disabled><i class="bi bi-check-circle-fill me-1"></i> Saved to Watchlist</button>
+                    {% else %}
+                    <form method="POST" action="{{ url_for('add_to_watchlist') }}">
+                        <input type="hidden" name="movie_id" value="{{ movie.id }}">
+                        <input type="hidden" name="next" value="{{ request.path }}">
+                        <button type="submit" class="btn btn-outline-warning w-100 fw-bold border-2 text-dark shadow-sm">⭐ Add to Watchlist</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% if user_ratings.get(movie.id) %}
+            <div class="card-footer bg-light border-0 py-3 rounded-bottom text-center">
+                <span class="text-success fw-bold">
+                    <i class="bi bi-star-fill text-warning me-1"></i> Your rating: {{ user_ratings.get(movie.id) }}/5
+                </span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

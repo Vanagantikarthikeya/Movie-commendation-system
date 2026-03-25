@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-5 mb-5">
+    <div class="col-md-8 col-lg-7 text-center">
+        <h1 class="display-5 fw-bold mb-4">Your Movie Personality 🎭</h1>
+        <p class="lead text-muted mb-5">Let's see what your watch history and ratings say about you.</p>
+
+        <div class="card shadow border-0 bg-white" style="border-radius: 1rem;">
+            <div class="card-body p-5">
+                {% if genres %}
+                <div class="mb-4">
+                    <h5 class="text-uppercase text-muted fw-bold small mb-3">Dominant Genres</h5>
+                    {% for genre in genres %}
+                    <span class="badge bg-primary fs-6 px-4 py-2 me-2 mb-2 rounded-pill shadow-sm">{{ genre }}</span>
+                    {% endfor %}
+                </div>
+                <hr class="mb-4 text-muted opacity-25">
+                {% endif %}
+                
+                <h4 class="fw-bold text-dark lh-base mt-2 mb-3" style="font-size: 1.5rem; max-width: 90%; margin: 0 auto;">
+                    <i class="bi bi-quote text-secondary opacity-25 fs-1 me-1"></i>
+                    {{ insight }}
+                    <i class="bi bi-quote text-secondary opacity-25 fs-1 ms-1" style="transform: rotate(180deg); display: inline-block;"></i>
+                </h4>
+            </div>
+            <div class="card-footer bg-light border-0 py-3" style="border-bottom-left-radius: 1rem; border-bottom-right-radius: 1rem;">
+                <p class="text-muted small mb-0 fw-semibold"><i class="bi bi-stars text-warning me-1"></i> Analyzed uniquely for you using your active preferences.</p>
+            </div>
+        </div>
+        
+        <div class="mt-5">
+            <a href="{{ url_for('movies') }}" class="btn btn-outline-primary px-4 py-2 fw-semibold rounded-pill shadow-sm">Rate more movies to evolve</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
